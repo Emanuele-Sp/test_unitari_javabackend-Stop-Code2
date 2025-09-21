@@ -1,0 +1,30 @@
+Stop&Code: Test Unitari
+
+Contesto
+All'interno del file .zip è presente il progetto `UserManagement`. Si tratta di una semplice applicazione per la gestione di utenti, strutturata con un'architettura a strati (controller, service, repository). Il tuo compito è concentrarti sulla classe `UserService`, che contiene la logica di business, e scrivere i test per verificarne il corretto funzionamento.
+
+Obiettivo
+Devi creare una classe di test, `UserServiceTest`, e implementare i seguenti scenari di test. Per ogni scenario, dovrai verificare che il servizio si comporti come atteso, sia nei casi di successo che in quelli di errore.
+
+
+Elenco dei Test da Implementare
+
+1. Test del metodo `createUser(String username, String email)`
+- Caso di Successo: Verifica che un utente venga creato correttamente con dati validi.
+- Input non valido: Verifica che il sistema lanci un'`IllegalArgumentException` per:
+  - `username` nullo o vuoto.
+  - `email` nulla o vuota.
+  - `email` con un formato non valido (es. senza '@').
+- Logica di Business: Verifica che il sistema lanci una `UserAlreadyExistsException` se si tenta di creare un utente con un `username` già esistente.
+
+2. Test del metodo `getUserById(Long id)`
+- Caso di Successo: Verifica che, dato un ID valido, il metodo restituisca l'utente corretto.
+- Utente non trovato: Verifica che il metodo restituisca un `Optional` vuoto se l'utente con l'ID cercato non esiste.
+- Input non valido: Verifica che il sistema lanci un'`IllegalArgumentException` per:
+  - ID nullo (`null`).
+  - ID non positivo (zero o negativo).
+
+3. Test del metodo `deleteUser(Long id)`
+- Caso di Successo: Verifica che un utente esistente venga eliminato correttamente.
+- Utente non trovato: Verifica che il sistema lanci una `UserNotFoundException` se si tenta di eliminare un utente con un ID che non esiste.
+- Input non valido: Verifica che il sistema lanci un'`IllegalArgumentException` se l'ID fornito è nullo.
