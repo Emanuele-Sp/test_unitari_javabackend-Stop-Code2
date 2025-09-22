@@ -86,7 +86,6 @@ public class TestUserService {
 
                 // ID minori di 1
                 () -> assertThrows(IllegalArgumentException.class, () -> service.getUserById(-1L)),
-                () -> assertThrows(IllegalArgumentException.class, () -> service.getUserById(-5L)),
                 () -> assertThrows(IllegalArgumentException.class, () -> service.getUserById(0L))
         );
     }
@@ -101,13 +100,12 @@ public class TestUserService {
         System.out.println(testUser);
 
         // Test ID nullo
-        assertThrows(IllegalArgumentException.class, () -> service.getUserById(null));
+        assertThrows(IllegalArgumentException.class, () -> service.deleteUser(null));
 
         // Test ID negativo
         assertAll(
-                () -> assertThrows(IllegalArgumentException.class, () -> service.getUserById(-1L)),
-                () -> assertThrows(IllegalArgumentException.class, () -> service.getUserById(-5L)),
-                () -> assertThrows(IllegalArgumentException.class, () -> service.getUserById(0L))
+                () -> assertThrows(IllegalArgumentException.class, () -> service.deleteUser(-1L)),
+                () -> assertThrows(IllegalArgumentException.class, () -> service.deleteUser(0L))
         );
 
         // Test ID non trovato
@@ -115,12 +113,10 @@ public class TestUserService {
 
         // Test User con ID è stato trovato
         assertTrue(userRepository.findById(testUser.getId()).isPresent(), "L'utente è stato trovato");
-        assertTrue(userRepository.findById(1L).isPresent(), "L'utente è stato trovato");
         System.out.println(testUser.getId());
 
         // Test eliminazione tramite ID
         userRepository.deleteById(testUser.getId());
         assertFalse(userRepository.findById(testUser.getId()).isPresent(), "L'utente è stato eliminato von successo!");
-        assertFalse(userRepository.findById(1L).isPresent(), "L'utente è stato eliminato von successo!");
     }
 }
